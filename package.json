@@ -1,0 +1,16 @@
+{
+  "name": "multiplayer-game-patterns",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Patterns behind a real-time multiplayer browser game: fixed tick, movement checks, save reconciliation, monster AI, pathfinding and a UI bridge.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.1"
+  }
+}
