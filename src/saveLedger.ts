@@ -2,10 +2,17 @@
  * A save sent by a browser is a claim, not a fact. The server writes down what it saw the player earn and accepts a save only
  * up to "what was saved before, plus what was earned since". What does not add up is trimmed, and the rest is kept.
  */
-export type Save = { gold: number; xp: number; items: Record<string, number> };
+export type Save = {
+  gold: number;
+  xp: number;
+  items: Record<string, number>;
+};
 export type Checked = { save: Save; rejected: string[] };
 
-const whole = (n: unknown): number => (typeof n === "number" && Number.isFinite(n) && n > 0 ? Math.floor(n) : 0);
+const whole = (n: unknown): number =>
+  typeof n === "number" && Number.isFinite(n) && n > 0
+    ? Math.floor(n)
+    : 0;
 
 export class Ledger {
   private earned: Save = { gold: 0, xp: 0, items: {} };
@@ -19,7 +26,8 @@ export class Ledger {
   }
 
   item(id: string, count = 1): void {
-    this.earned.items[id] = (this.earned.items[id] ?? 0) + whole(count);
+    this.earned.items[id] =
+      (this.earned.items[id] ?? 0) + whole(count);
   }
 
   /** Check a claimed save against the previous one, then start a new page of the ledger. */
@@ -32,11 +40,19 @@ export class Ledger {
 
     const items: Record<string, number> = {};
     for (const [id, count] of Object.entries(claimed.items)) {
-      const kept = upTo(`item:${id}`, count, (previous.items[id] ?? 0) + (this.earned.items[id] ?? 0));
+      const kept = upTo(
+        `item:${id}`,
+        count,
+        (previous.items[id] ?? 0) + (this.earned.items[id] ?? 0),
+      );
       if (kept > 0) items[id] = kept;
     }
     const save = {
-      gold: upTo("gold", claimed.gold, previous.gold + this.earned.gold),
+      gold: upTo(
+        "gold",
+        claimed.gold,
+        previous.gold + this.earned.gold,
+      ),
       xp: upTo("xp", claimed.xp, previous.xp + this.earned.xp),
       items,
     };

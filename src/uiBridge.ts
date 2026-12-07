@@ -12,7 +12,10 @@ export function createBridge<State extends object>(initial: State) {
       state = { ...state, ...patch };
       listeners.forEach((notify) => notify());
     },
-    watch<Slice>(select: (s: State) => Slice, onChange: (slice: Slice) => void): () => void {
+    watch<Slice>(
+      select: (s: State) => Slice,
+      onChange: (slice: Slice) => void,
+    ): () => void {
       let seen = select(state);
       const notify = () => {
         const next = select(state);

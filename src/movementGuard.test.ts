@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { MovementGuard } from "./movementGuard";
 
-const guard = () => new MovementGuard({ maxSpeed: 100, slack: 10, maxGapSeconds: 2 });
+const guard = () =>
+  new MovementGuard({ maxSpeed: 100, slack: 10, maxGapSeconds: 2 });
 
 describe("MovementGuard", () => {
   it("accepts what can be walked and refuses a jump", () => {
