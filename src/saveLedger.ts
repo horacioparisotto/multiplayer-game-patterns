@@ -30,7 +30,10 @@ export class Ledger {
       (this.earned.items[id] ?? 0) + whole(count);
   }
 
-  /** Check a claimed save against the previous one, then start a new page of the ledger. */
+  /**
+   * Check a claimed save against the previous one, then start a new
+   * page of the ledger.
+   */
   reconcile(previous: Save, claimed: Save): Checked {
     const rejected: string[] = [];
     const upTo = (name: string, asked: number, allowed: number) => {

@@ -49,7 +49,8 @@ export function findPath(
     open.length > 0 && expanded < maxExpanded;
     expanded++
   ) {
-    // A linear scan is enough at this size; a binary heap is the next step if maps grow.
+    // A linear scan is enough at this size; a binary heap is the next
+    // step if maps grow.
     let at = 0;
     for (let i = 1; i < open.length; i++)
       if (open[i]!.score < open[at]!.score) at = i;

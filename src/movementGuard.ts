@@ -14,11 +14,15 @@ export class MovementGuard {
 
   constructor(private readonly limits: Limits) {}
 
-  /** Returns whether the move is believed. A refused move does not become the new reference. */
+  /**
+   * Returns whether the move is believed. A refused move does not
+   * become the new reference.
+   */
   accept(playerId: string, next: Point, nowMs: number): boolean {
     const prev = this.last.get(playerId);
     if (prev) {
-      // A silent client (a tab in the background) cannot bank time and then jump across the map.
+      // A silent client (a tab in the background) cannot bank time
+      // and then jump across the map.
       const seconds = Math.min(
         this.limits.maxGapSeconds,
         Math.max(0, (nowMs - prev.at) / 1000),
@@ -32,7 +36,10 @@ export class MovementGuard {
     return true;
   }
 
-  /** Call on a teleport the server itself ordered (a door, a revival), and when a player leaves. */
+  /**
+   * Call on a teleport the server itself ordered (a door, a revival),
+   * and when a player leaves.
+   */
   forget(playerId: string): void {
     this.last.delete(playerId);
   }

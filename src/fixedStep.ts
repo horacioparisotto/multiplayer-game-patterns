@@ -18,7 +18,8 @@ export function fixedStep(
       pending -= stepMs;
       steps++;
     }
-    // After a long stall, drop the backlog instead of replaying it: a server that tries to catch up never does.
+    // After a long stall, drop the backlog instead of replaying it: a
+    // server that tries to catch up never does.
     if (steps === maxStepsPerCall) pending %= stepMs;
     return steps;
   };

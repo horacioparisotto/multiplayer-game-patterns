@@ -18,7 +18,8 @@ export type Temper = {
 };
 
 export function nextMood(mood: Mood, s: Senses, t: Temper): Mood {
-  // Going home is a commitment: without it a monster at the edge of its leash flickers between chasing and returning.
+  // Going home is a commitment: without it a monster at the edge of
+  // its leash flickers between chasing and returning.
   if (mood === "return")
     return s.distanceFromHome < 1 ? "idle" : "return";
   if (s.distanceFromHome > t.leash) return "return";
