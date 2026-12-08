@@ -35,7 +35,7 @@ flowchart LR
 ## What I learned
 
 - **Networking is mostly about doubt.** The first version worked by believing the browser. Making it playable by strangers meant deciding, field by field, what the server checks.
-- **Feel and authority pull against each other.** Moving on the client feels instant; checking on the server keeps it fair. A speed budget is a middle ground, not the end state: in the game, health and death are still computed in the browser.
+- **Feel and authority pull against each other.** Moving on the client feels instant; checking on the server keeps it fair. A speed budget was a middle ground, not the end state: the game has since moved health, death, mana, walls and map changes to the server.
 - **Pure functions pay off in games too.** The rules that live outside the rendering engine are the ones that are easy to test and change.
 
 ## Run it
