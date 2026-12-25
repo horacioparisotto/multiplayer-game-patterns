@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/horacioparisotto/multiplayer-game-patterns/actions/workflows/ci.yml/badge.svg)](https://github.com/horacioparisotto/multiplayer-game-patterns/actions/workflows/ci.yml)
 
+![multiplayer-game-patterns: patterns behind Solhaven Saga, a real-time multiplayer browser RPG.](docs/banner.png)
+
 The ideas behind [Solhaven Saga](https://solhaven-saga.vercel.app/?guest), a multiplayer RPG I built to learn a stack I did not know: Phaser 3 for the game, Colyseus over WebSockets for the shared world, and what it takes for a server to stop trusting its clients.
 
 The game's own code is private. These are six of its problems, **rewritten from scratch and simplified** as small TypeScript modules with tests.
@@ -45,6 +47,8 @@ npm ci
 npm test         # no network, no game assets
 npm run typecheck
 ```
+
+![Every test passing locally; the same suite runs in CI on each push.](docs/tests.png)
 
 ## What this is not
 
