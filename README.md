@@ -57,3 +57,7 @@ It is not the game. There is no renderer, networking layer, content or art here.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+---
+
+Horacio Parisotto · Senior / Lead Full-Stack, Search & AI Engineer · [Portfolio](https://horacioparisotto.com/) · [LinkedIn](https://www.linkedin.com/in/horacioparisotto/)
