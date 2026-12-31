@@ -23,6 +23,8 @@ flowchart LR
   W -- state --> G
 ```
 
+Write-up: [Making a browser game server-authoritative, one field at a time](https://horacioparisotto.com/blog/server-authoritative-browser-game.html)
+
 ## The patterns
 
 | Problem | File | The idea |
